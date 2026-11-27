@@ -4,7 +4,7 @@ A minimalist, container-first boilerplate for starting new Go projects. This tem
 
 ## Features
 
-* **Zero Local Go Dependency:** All build, test, and run commands execute inside isolated `golang:1.26-trixie` Docker containers.
+* **Zero Local Go Dependency:** All build, test, and run commands execute inside isolated `golang:1.27-trixie` Docker containers.
 * **Taskfile Automation:** Simplified command execution with an interactive UI (replaces Makefiles).
 * **Hot Reloading:** Pre-configured with Air (`.air.toml`) for fast development cycles.
 * **Clean Architecture:** Infrastructure config is neatly tucked away in the `.devcontainer/` directory (also enables one-click Dev Containers).
@@ -49,7 +49,7 @@ Run `task` without any arguments to open the interactive `fzf` search menu, or r
 | Command               | Description |
 | :---                  | :--- |
 | <code>task&nbsp;init&nbsp;&#8209;&#8209;&nbsp;&lt;module&gt;</code> | Initializes the Go module (`go mod init`). |
-| `task build`          | Compiles the application into a static binary (`my_app`). |
+| `task build`          | Compiles the application into a static binary (`bin/app`). |
 | `task run`            | Runs `main.go` interactively inside a container. |
 | `task test`           | Executes the test suite with the race detector enabled. |
 | <code>task&nbsp;get&nbsp;&#8209;&#8209;&nbsp;&lt;pkg&gt;</code>   | Installs a new Go package and runs `go mod tidy` (e.g., `task get -- github.com/gofiber/fiber/v3`). |
@@ -65,6 +65,15 @@ Run `task` without any arguments to open the interactive `fzf` search menu, or r
 | `.devcontainer/`      | Dev Container config (`devcontainer.json`) and `docker-compose.yml` for local infrastructure. |
 | `.github/`            | CI/CD workflows and `CODEOWNERS`. |
 | `Taskfile.yaml`       | Task runner configuration. |
+
+## CI/CD
+
+The workflows live in `.github/_workflows/` so they don't run in this template repository. Rename the directory to `.github/workflows/` in your new project to enable them.
+
+* **CI** (`ci.yml`): on every pull request it checks `gofmt` and `go mod tidy`, runs `go vet` and the test suite (with `-race`), and scans dependencies with `govulncheck`. It also runs weekly, so new vulnerabilities in existing dependencies are caught without a code change.
+* **Deploy** (`deploy.yml`): on every push to `main` it runs the CI workflow first and then deploys. Deploys never run in parallel. Add your own build and deploy steps.
+
+The Go version in CI is read from `go.mod`.
 
 ---
 

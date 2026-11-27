@@ -1,6 +1,6 @@
 services:
   api:
-    image: golang:1.26-trixie
+    image: golang:1.27-trixie
     working_dir: /app
     # Forward signals to the app so `docker compose stop` is instant instead of a 10s SIGKILL
     init: true

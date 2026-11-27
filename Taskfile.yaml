@@ -43,9 +43,9 @@ tasks:
     desc: Compile app to binary
     cmds:
       - |
-        echo "Building Go 1.26 binary (Static) via Compose..."
-        docker compose -f .devcontainer/docker-compose.yml run --rm api sh -c "CGO_ENABLED=0 go build -o my_app main.go"
-        echo "Build complete: my_app"
+        echo "Building Go 1.27 binary (Static) via Compose..."
+        docker compose -f .devcontainer/docker-compose.yml run --rm api sh -c "CGO_ENABLED=0 go build -o bin/app ."
+        echo "Build complete: bin/app"
 
   run:
     desc: Start the app interactively (via Docker Compose with Air)
@@ -58,8 +58,8 @@ tasks:
     desc: Run project tests
     cmds:
       - |
-        echo "Running Go Tests via Compose..."
-        docker compose -f .devcontainer/docker-compose.yml run --rm api go test -v -race ./...
+        echo "Running go vet and Go Tests via Compose..."
+        docker compose -f .devcontainer/docker-compose.yml run --rm api sh -c "go vet ./... && go test -v -race ./..."
 
   get:
     desc: Install a new Go package via Docker
@@ -80,4 +80,4 @@ tasks:
     desc: Remove the compiled binary and shut down containers
     cmds:
       - docker compose -f .devcontainer/docker-compose.yml down
-      - rm -f my_app
+      - rm -rf bin

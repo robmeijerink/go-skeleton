@@ -1,6 +1,4 @@
 # Compiled binaries and build outputs
-my_app
-
 bin/
 tmp/
 *.exe
@@ -36,6 +34,14 @@ go.work.sum
 *.swp
 *.swo
 .DS_Store
+
+# Dev tooling and CI (not needed to build the image)
+Taskfile.yaml
+Taskfile.local.yml
+.air.toml
+.devcontainer/
+.github/
+.dockerignore
 
 # Documentation (optional, keeps context small)
 README.md
